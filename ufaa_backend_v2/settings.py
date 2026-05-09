@@ -150,19 +150,59 @@ WSGI_APPLICATION = 'ufaa_backend_v2.wsgi.application'
 #     }
 # }
 
+#DATABASES = {
+     #'default': {
+       # 'ENGINE': 'django.db.backends.postgresql',
+       # 'NAME': 'ufaa_mobile_app_db',      # e.g. mydb
+      #  'USER': 'ufaa_user',           # e.g. postgres
+     #   'PASSWORD': 'R3un1fy@ufaa',       # e.g. secret123
+    #    'HOST': 'localhost',               # or IP address of server
+    #    'PORT': '5432',                    # default PostgreSQL port
+   # },
+   # 'ereunify': {
+   #     'ENGINE': 'mssql',
+   #     'NAME': 'UFAAv24',
+   #     'USER': 'ereunifymobile',
+   #     'PASSWORD': 'R3un1fy@ufaa',
+   #     'HOST': '192.168.40.127',
+   #     'PORT': '1433',
+   #    'OPTIONS': {
+   #         'driver': 'ODBC Driver 18 for SQL Server',
+  #          'extra_params': 'TrustServerCertificate=yes;Encrypt=yes;',
+ #       },
+
+#}
+
 DATABASES = {
     'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'ufaa_mobile_app_24_db',
+        'USER': 'ufaa_mobile_user',
+        'PASSWORD': 'P3nd@ufaaDb_U334a',
+        'HOST': 'localhost',
+        'PORT': '5432',
+        'CONN_MAX_AGE': 600,
+        'CONN_HEALTH_CHECKS': True,
+    },
+    'ereunify': {
         'ENGINE': 'mssql',
-        'NAME': 'UFAA_Data',
-        'HOST': '(localdb)\\UFAA Local',  # Note the double backslash
-        'USER': 'AppUser',                      # LocalDB uses Windows Auth by default
-        'PASSWORD': 'y0urStrongP@ssw0rd123',
+        'NAME': 'UFAAv24',
+        'USER': 'mdb',
+        'PASSWORD': 'passkmf',
+        'HOST': '192.168.40.127',
+        'PORT': '1433',
         'OPTIONS': {
-            'driver': 'ODBC Driver 17 for SQL Server',
-            'extra_params': 'Trusted_Connection=yes;',
+            'driver': 'ODBC Driver 18 for SQL Server',
+            'extra_params': 'TrustServerCertificate=yes;Encrypt=yes;Connection Timeout=30;',
         },
+        'CONN_MAX_AGE': 0,  # MSSQL connection pooling
     }
 }
+
+# Database Routers for multiple databases
+DATABASE_ROUTERS = ['ufaa_backend.routers.DatabaseRouter']
+
+
 
 # Option 2: Using django-pyodbc-azure (Alternative)
 # DATABASES = {
@@ -217,7 +257,8 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = '/static/'
-STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
+STATIC_ROOT = '/var/www/ufaa_reunify_mobile_backend/ufaa-reunify-backend/staticfiles/'
+#STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 STATICFILES_DIRS = [
     os.path.join(BASE_DIR, 'static'),
 ]
